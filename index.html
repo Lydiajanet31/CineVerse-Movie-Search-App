@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Beyond every screen lies a world of stories waiting to be discovered.">
+
+    <title>Movie Search App | Cineverse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Cineverse</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="#home" class="nav-btn">Home</a>
+            <a href="#search" class="nav-btn">Search</a>
+            <a href="#watchlist" class="nav-btn">Watchlist</a>
+            <a href="#statistics" class="nav-btn">Statistics</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                WELCOME TO CINEVERSE
+            </div>
+
+            <h2>
+                Discover Your Next
+                <br>
+                <span>Favourite</span> Movie
+            </h2>
+
+            <p>
+                Explore movies. Find stories. Enjoy every moment.
+            </p>
+
+        </div>
+    </section>
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home">
+        </section>
+
+        <!-- Search Section -->
+        <section id="search">
+
+
+            <h2>SEARCH <span>MOVIES</span></h2>
+
+            <form id="searchForm">
+
+                <label for="searchInput">Movie name</label>
+                <input type="search" id="searchInput"
+                       placeholder="Search movies...">
+
+                <label for="yearFilter">Year</label>
+                <input type="number" id="yearFilter"
+                       placeholder="2026">
+
+                <label for="typeFilter">Type</label>
+                <select id="typeFilter">
+                    <option value="movie">Movie</option>
+                    <option value="tv">TV Show</option>
+                </select>
+
+                <label for="ratingFilter">Minimum Rating</label>
+                <select id="ratingFilter">
+                    <option value="">All Ratings</option>
+                    <option value="5">5+</option>
+                    <option value="7">7+</option>
+                    <option value="8">8+</option>
+                </select>
+
+                <label for="languageFilter">Language</label>
+                <select id="languageFilter">
+                    <option value="">All Languages</option>
+                    <option value="ta">Tamil</option>
+                    <option value="en">English</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="hi">Hindi</option>
+                </select>
+
+                <button type="submit">Search</button>
+
+            </form>
+
+            <div id="searchResults" aria-live="polite"></div>
+            <!-- Load More Button -->
+<div class="load-more-container">
+    <button type="button" id="loadMoreBtn" hidden>
+        Load More
+    </button>
+</div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button type="button" id="loadMoreBtn" hidden>
+                    Load More
+                </button>
+            </div>
+
+            <!-- Trending Movies -->
+            <div id="trending">
+                <h3>TRENDING <span>MOVIES</span></h3>
+                <div class="movie-row" id="trendingMovies"></div>
+            </div>
+
+            <!-- Top Rated -->
+            <div id="top-rated">
+                <h3>TOP <span>RATED</span></h3>
+                <div class="movie-row" id="topRatedMovies"></div>
+            </div>
+
+            <!-- Now Playing -->
+            <div id="now-playing">
+                <h3>NOW <span>PLAYING</span></h3>
+                <div class="movie-row" id="nowPlayingMovies"></div>
+            </div>
+
+            <!-- Upcoming -->
+            <div id="upcoming">
+                <h3>UPCOMING <span>MOVIES</span></h3>
+                <div class="movie-row" id="upcomingMovies"></div>
+            </div>
+
+        </section>
+
+        <!-- Personalized Recommendations -->
+        <section id="recommendations">
+
+            <h2>RECOMMENDED <span>FOR YOU</span></h2>
+
+            <div id="recommendationMessage" aria-live="polite">
+            </div>
+
+            <div class="movie-row" id="recommendedMovies"></div>
+
+            <button type="button" id="refreshRecommendations">
+                Refresh Recommendations
+            </button>
+
+        </section>
+
+        <!-- Watchlist Section -->
+        <section id="watchlist">
+
+            <h2>MY <span>WATCHLIST</span></h2>
+
+            <div class="watchlist-tabs">
+                <button data-status="plan">Plan to Watch</button>
+                <button data-status="watching">Watching</button>
+                <button data-status="watched">Watched</button>
+            </div>
+
+            <div class="watchlist-controls">
+
+                <label for="watchlistRatingFilter">
+                    Minimum my rating
+                </label>
+
+                <select id="watchlistRatingFilter">
+                    <option value="0">All ratings</option>
+                    <option value="1">1+ stars</option>
+                    <option value="2">2+ stars</option>
+                    <option value="3">3+ stars</option>
+                    <option value="4">4+ stars</option>
+                    <option value="5">5 stars</option>
+                </select>
+
+                <label for="watchlistSort">Sort by</label>
+
+                <select id="watchlistSort">
+                    <option value="recent">Recently added</option>
+                    <option value="title">Title (A–Z)</option>
+                    <option value="rating">Highest rating</option>
+                </select>
+
+            </div>
+
+            <div id="watchlistItems" aria-live="polite"></div>
+
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics">
+
+            <h2>MY <span>STATISTICS</span></h2>
+
+            <p>
+                Watched Movies:
+                <span id="watchedCount">0</span>
+            </p>
+
+            <p>
+                Plan to Watch:
+                <span id="planCount">0</span>
+            </p>
+
+            <p>
+                Currently Watching:
+                <span id="watchingCount">0</span>
+            </p>
+
+            <p>
+                Average Rating:
+                <span id="averageRating">0</span>
+            </p>
+
+            <p>
+                Total Watch Time:
+                <span id="totalWatchTime">0 hours</span>
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Movie Details Dialog -->
+    <dialog id="movieDialog">
+
+        <button id="closeDialog" aria-label="Close details">
+            Close
+        </button>
+
+        <div id="movieDetails"></div>
+
+    </dialog>
+
+    <!-- Loading and Error Messages -->
+    <div id="loading" role="status" hidden>
+        Loading movies...
+    </div>
+
+    <div id="errorMessage" role="alert"></div>
+
+    <!-- JavaScript -->
+    <script src="config.local.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

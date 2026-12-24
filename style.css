@@ -1,0 +1,2599 @@
+
+/* ================================
+   CINEVERSE - SKY BLUE & NAVY THEME
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* BODY BACKGROUND */
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #DDF2FF 0%,
+        #B9E2FF 50%,
+        #A5D8FF 100%
+    );
+    color: #082B50;
+    line-height: 1.6;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* TOP RIGHT FLOWING WAVE */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 100px;
+    right: -100px;
+    width: 65%;
+    height: 400px;
+    background: linear-gradient(
+        135deg,
+        #B9E5FF,
+        #54B8F5,
+        #269CEB
+    );
+    clip-path: polygon(
+        100% 0,
+        100% 100%,
+        75% 85%,
+        55% 65%,
+        35% 45%,
+        0 20%
+    );
+    opacity: 0.55;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* BOTTOM WAVE */
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -100px;
+    left: -5%;
+    width: 110%;
+    height: 220px;
+    background: linear-gradient(
+        90deg,
+        #A7D9FF,
+        #D4EEFF,
+        #64BDF5
+    );
+    clip-path: polygon(
+        0 45%,
+        15% 20%,
+        35% 45%,
+        55% 30%,
+        75% 10%,
+        100% 35%,
+        100% 100%,
+        0 100%
+    );
+    opacity: 0.65;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+    background: #082747;
+    color: #FFFFFF;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 25, 55, 0.25);
+}
+
+/* CINEVERSE TITLE */
+
+.header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 32px;
+    color: #A9DDFF;
+    font-weight: bold;
+}
+
+
+
+/* CINEVERSE - FILLED FILM REEL ICON */
+
+.header h1::before {
+    content: "";
+    display: inline-block;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background-color: #A9DDFF;
+
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='white' fill-rule='evenodd' d='M22 2a20 20 0 1 0 0 40 20 20 0 0 0 0-40Zm0 7a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm10 9a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-5 12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-15-3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-2-12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z'/%3E%3Cpath fill='white' d='M35 34 47 40 44 46 32 40Z'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='white' fill-rule='evenodd' d='M22 2a20 20 0 1 0 0 40 20 20 0 0 0 0-40Zm0 7a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm10 9a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-5 12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-15-3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-2-12a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z'/%3E%3Cpath fill='white' d='M35 34 47 40 44 46 32 40Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+
+/* NAVIGATION */
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.header nav .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 24px;
+    background: #2878C8;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 13px;
+    border: none;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.header nav .nav-btn:hover {
+    background: #0B2B50;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(11, 43, 80, 0.25);
+}
+
+/* HOME ICON */
+
+.header nav .nav-btn:nth-child(1)::before {
+    content: "";
+    width: 14px;
+    height: 13px;
+    display: inline-block;
+    background: #FFFFFF;
+    clip-path: polygon(
+        50% 0,
+        100% 42%,
+        88% 42%,
+        88% 100%,
+        58% 100%,
+        58% 65%,
+        42% 65%,
+        42% 100%,
+        12% 100%,
+        12% 42%,
+        0 42%
+    );
+}
+
+
+
+/* SEARCH - OUTLINE MAGNIFYING GLASS */
+
+.header nav .nav-btn:nth-child(2)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.header nav .nav-btn:nth-child(2)::after {
+    content: none;
+}
+
+
+/* WATCHLIST - OUTLINE BOOKMARK */
+
+.header nav .nav-btn:nth-child(3)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+
+/* STATISTICS - OUTLINE BAR CHART */
+
+.header nav .nav-btn:nth-child(4)::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Crect x='7' y='12' width='3' height='6'/%3E%3Crect x='14' y='8' width='3' height='10'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Crect x='7' y='12' width='3' height='6'/%3E%3Crect x='14' y='8' width='3' height='10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+
+/* ================================
+   MAIN SECTIONS
+================================ */
+
+main {
+    padding: 30px 5%;
+}
+
+section {
+    margin-bottom: 50px;
+    scroll-margin-top: 100px;
+}
+
+section h2 {
+    font-size: 30px;
+    color: #082747;
+    border-left: 6px solid #082747;
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+
+section h3 {
+    font-size: 23px;
+    color: #123E68;
+    margin: 25px 0 18px;
+}
+
+section p {
+    color: #193B5C;
+    font-size: 17px;
+}
+
+/* ================================
+   MOVIE ROW
+================================ */
+
+.movie-row {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    padding: 12px 5px 20px;
+    scroll-behavior: smooth;
+}
+
+.movie-row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.movie-row::-webkit-scrollbar-thumb {
+    background: #397FC0;
+    border-radius: 10px;
+}
+
+.movie-row::-webkit-scrollbar-track {
+    background: #D5ECFF;
+    border-radius: 10px;
+}
+
+/* ================================
+   MOVIE CARDS
+================================ */
+
+.movie-row > *,
+#searchResults > *,
+#watchlistItems > * {
+    background: #092B50;
+    color: #FFFFFF;
+    border-radius: 17px;
+    overflow: hidden;
+    flex: 0 0 245px;
+    box-shadow: 0 6px 15px rgba(5, 35, 70, 0.22);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-row > *:hover,
+#searchResults > *:hover,
+#watchlistItems > *:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(5, 35, 70, 0.3);
+}
+
+.movie-row img,
+#searchResults img,
+#watchlistItems img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+/* MOVIE CARD TEXT */
+
+.movie-row h3,
+.movie-row h4,
+#searchResults h3,
+#searchResults h4,
+#watchlistItems h3,
+#watchlistItems h4 {
+    color: #FFFFFF;
+    padding: 10px 12px 3px;
+    font-size: 18px;
+}
+
+.movie-row p,
+#searchResults p,
+#watchlistItems p {
+    color: #D5E9FF;
+    padding: 5px 12px;
+    font-size: 15px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+    background: #287AC6;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #145B9D;
+    transform: translateY(-2px);
+}
+
+.movie-row button,
+#searchResults button,
+#watchlistItems button {
+    margin: 8px 12px 12px;
+}
+
+/* ================================
+   SEARCH FORM
+================================ */
+
+#searchForm {
+    background: #D9EDFF;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(5, 35, 70, 0.1);
+}
+
+label {
+    font-weight: bold;
+    color: #092B50;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #8ABBE5;
+    border-radius: 8px;
+    background: #F4FAFF;
+    color: #092B50;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #287AC6;
+    box-shadow: 0 0 5px rgba(40, 122, 198, 0.3);
+}
+
+/* ================================
+   WATCHLIST
+================================ */
+
+.watchlist-tabs {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.watchlist-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#watchlistItems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+#watchlistItems > * {
+    flex: 0 0 245px;
+}
+
+/* ================================
+   STATISTICS
+================================ */
+
+#statistics {
+    background: #D9EDFF;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(5, 35, 70, 0.1);
+}
+
+#statistics p {
+    font-size: 19px;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+/* ================================
+   RECOMMENDATIONS
+================================ */
+
+.recommendation-description {
+    margin-bottom: 15px;
+}
+
+#recommendationMessage {
+    color: #19466E;
+    margin: 15px 0;
+}
+
+/* ================================
+   MOVIE DETAILS DIALOG
+================================ */
+
+#movieDialog {
+    width: 85%;
+    max-width: 750px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 25px;
+    border: 2px solid #397FC0;
+    border-radius: 18px;
+    background: #092747;
+    color: #FFFFFF;
+    box-shadow: 0 10px 35px rgba(0, 20, 50, 0.4);
+    overflow-y: auto;
+}
+
+#movieDialog::backdrop {
+    background: rgba(0, 20, 45, 0.75);
+}
+
+#movieDetails {
+    color: #D5E9FF;
+    font-size: 19px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+    word-spacing: 2px;
+}
+
+#movieDetails img {
+    max-width: 230px;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+#movieDetails h2,
+#movieDetails h3 {
+    color: #8CCFFF;
+    margin-bottom: 15px;
+}
+
+#movieDetails p {
+    color: #D5E9FF;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+#movieDetails a {
+    color: #77C8FF;
+    font-weight: bold;
+}
+
+#movieDialog #closeDialog {
+    display: block;
+    margin: 15px 0 0;
+    background: #287AC6;
+    min-width: 110px;
+}
+
+#movieDialog #closeDialog:hover {
+    background: #145B9D;
+}
+
+/* ================================
+   LOADING AND ERROR
+================================ */
+
+#loading {
+    color: #092B50;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px;
+}
+
+#errorMessage {
+    color: #A32222;
+    font-weight: bold;
+    margin: 15px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header nav {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .header nav .nav-btn {
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
+    main {
+        padding: 20px 4%;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    .movie-row > *,
+    #searchResults > *,
+    #watchlistItems > * {
+        flex-basis: 200px;
+    }
+
+    .movie-row img,
+    #searchResults img,
+    #watchlistItems img {
+        height: 290px;
+    }
+
+    #movieDialog {
+        width: 95%;
+        padding: 18px;
+    }
+
+    #movieDetails {
+        font-size: 17px;
+    }
+
+    #searchForm {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchForm input,
+    #searchForm select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header nav {
+        gap: 8px;
+    }
+
+    .header nav .nav-btn {
+        padding: 9px 12px;
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .movie-row > *,
+    #searchResults > *,
+    #watchlistItems > * {
+        flex-basis: 175px;
+    }
+
+    .movie-row img,
+    #searchResults img,
+    #watchlistItems img {
+        height: 250px;
+    }
+}
+
+/* =================================
+   TRENDING MOVIES CLAPPERBOARD ICON
+================================= */
+
+section h3:has(+ #trendingMovies)::before {
+    content: "";
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+    vertical-align: -5px;
+    background-color: #092B50;
+
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 10h18v12H3z'/%3E%3Cpath d='M3 8l1.5-5 4 1.2L7 9.2zM9 9.5l1.5-5 4 1.2-1.5 5zM15 11l1.5-5 4 1.2-1.5 5z'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 10h18v12H3z'/%3E%3Cpath d='M3 8l1.5-5 4 1.2L7 9.2zM9 9.5l1.5-5 4 1.2-1.5 5zM15 11l1.5-5 4 1.2-1.5 5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* TOP RATED MOVIES ICON */
+
+:is(h2, h3):has(+ #topRatedMovies)::before {
+    content: "★";
+    display: inline-block;
+    margin-right: 12px;
+    color: #092B50;
+    font-size: 27px;
+    vertical-align: middle;
+}
+
+/* NOW PLAYING MOVIES ICON */
+
+:is(h2, h3):has(+ #nowPlayingMovies)::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 12px;
+    color: #092B50;
+    font-size: 23px;
+    vertical-align: middle;
+}
+
+/* UPCOMING MOVIES ICON */
+
+:is(h2, h3):has(+ #upcomingMovies)::before {
+    content: "▣";
+    display: inline-block;
+    margin-right: 12px;
+    color: #092B50;
+    font-size: 25px;
+    vertical-align: middle;
+}
+
+/* =================================
+   WATCHLIST - STAR RATING DESIGN
+   ================================= */
+
+#watchlistItems > .watchlist-item {
+    flex: 0 0 306px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* WATCH STATUS DROPDOWN */
+
+#watchlistItems .watchlist-item > label:first-of-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 15px;
+    color: #FFFFFF;
+    font-size: 15px;
+}
+
+#watchlistItems .watchlist-item select {
+    width: 175px;
+    max-width: 100%;
+}
+
+/* STAR RATING LABEL */
+
+#watchlistItems .watchlist-item > label:nth-of-type(2) {
+    display: block;
+    padding: 10px 15px;
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+/* BIG STAR BUTTONS - 3 + 2 LAYOUT */
+
+#watchlistItems .watchlist-rating {
+    display: grid;
+    grid-template-columns: repeat(3, 65px);
+    gap: 18px 30px;
+    margin-top: 12px;
+}
+
+#watchlistItems .watchlist-rating button {
+    width: 65px;
+    height: 55px;
+    padding: 0;
+    margin: 0;
+    border-radius: 13px;
+    background: #287AC6;
+    color: #FFFFFF;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s ease;
+}
+
+#watchlistItems .watchlist-rating button:hover {
+    background: #145B9D;
+    transform: translateY(-3px);
+}
+
+#watchlistItems .watchlist-rating button.selected {
+    color: #FFD76A;
+    background: #145B9D;
+}
+
+/* PERSONAL NOTES */
+
+#watchlistItems .watchlist-item > label:last-of-type {
+    display: block;
+    padding: 12px 15px;
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+#watchlistItems .watchlist-item textarea {
+    width: 100%;
+    min-height: 75px;
+    margin-top: 8px;
+    padding: 10px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+/* REMOVE BUTTON */
+
+#watchlistItems .watchlist-remove {
+    align-self: flex-start;
+    margin: 8px 15px 15px;
+    min-width: 120px;
+}
+
+/* WATCHLIST MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    #watchlistItems > .watchlist-item {
+        flex-basis: 280px;
+    }
+
+    #watchlistItems .watchlist-rating {
+        grid-template-columns: repeat(3, 60px);
+        gap: 15px 22px;
+    }
+
+    #watchlistItems .watchlist-rating button {
+        width: 60px;
+        height: 52px;
+    }
+}
+
+/* =================================
+   WATCHLIST - COMPACT PROFESSIONAL DESIGN
+================================= */
+
+/* Compact movie cards */
+#watchlistItems > .watchlist-item {
+    flex: 0 0 270px;
+    width: 270px;
+    max-width: 270px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Smaller movie posters */
+#watchlistItems .watchlist-item img {
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Watch status */
+#watchlistItems .watchlist-item > label:first-of-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 14px;
+}
+
+#watchlistItems .watchlist-item select {
+    width: 100%;
+    font-size: 14px;
+    padding: 9px;
+}
+
+/* Rating label */
+#watchlistItems .watchlist-item > label:nth-of-type(2) {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* Five stars in one horizontal row */
+#watchlistItems .watchlist-rating {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 12px;
+}
+
+#watchlistItems .watchlist-rating button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Selected star */
+#watchlistItems .watchlist-rating button.selected {
+    background: #145B9D;
+    color: #FFD76A;
+}
+
+/* Personal notes */
+#watchlistItems .watchlist-item textarea {
+    width: calc(100% - 24px);
+    min-height: 65px;
+    margin: 5px 12px 10px;
+    padding: 9px;
+    font-size: 13px;
+    resize: vertical;
+}
+
+/* Remove button */
+#watchlistItems .watchlist-remove {
+    align-self: flex-start;
+    margin: 5px 12px 12px;
+    padding: 8px 15px;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    #watchlistItems > .watchlist-item {
+        flex: 0 0 260px;
+        width: 260px;
+    }
+}
+
+/* WATCHLIST - REDUCED CARD HEIGHT */
+
+#watchlistItems .watchlist-item img {
+    height: 210px;
+    object-fit: cover;
+}
+
+#watchlistItems .watchlist-item h3,
+#watchlistItems .watchlist-item h4 {
+    padding-top: 7px;
+    padding-bottom: 2px;
+}
+
+#watchlistItems .watchlist-item > p {
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+#watchlistItems .watchlist-item > label {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+#watchlistItems .watchlist-rating {
+    gap: 6px;
+    padding-top: 3px;
+    padding-bottom: 7px;
+}
+
+#watchlistItems .watchlist-item textarea {
+    min-height: 55px;
+    margin-top: 3px;
+    margin-bottom: 6px;
+}
+
+#watchlistItems .watchlist-remove {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+/* REMOVE DISCOVER MOVIES LEFT LINE */
+
+section h2 {
+    border-left: none !important;
+    padding-left: 0 !important;
+}
+
+/* REMOVE TRENDING MOVIES EXTRA LINE */
+
+section h3:has(+ #trendingMovies) {
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* SEARCH RESULTS - COMPACT MOVIE CARDS */
+
+#searchResults {
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(180px, 220px)
+    );
+
+    justify-content: start;
+    gap: 20px;
+}
+
+#searchResults .movie-card {
+    width: 100%;
+    max-width: 220px;
+}
+
+#searchResults .movie-card img {
+    width: 100%;
+    height: 300px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+/* SEARCH RESULTS - SIDE BY SIDE */
+
+#searchResults {
+    display: grid !important;
+    grid-template-columns: repeat(2, 220px) !important;
+    gap: 20px;
+    justify-content: start;
+    align-items: start;
+}
+
+#searchResults .movie-card {
+    width: 220px;
+    max-width: 220px;
+}
+
+#searchResults .movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+@media (max-width: 500px) {
+    #searchResults {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #searchResults .movie-card {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   CINEVERSE - CINEMATIC HERO
+===================================== */
+
+.header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.header h1 {
+    background: linear-gradient(
+        90deg,
+        #FFFFFF,
+        #A9DDFF,
+        #A56BFF
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* HERO BACKGROUND */
+
+.hero-section {
+    width: 100%;
+    min-height: 250px;
+    margin: 0;
+    padding: 18px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(0, 25, 70, 0.12),
+            rgba(0, 25, 70, 0.12)
+        ),
+        url("./assets/cineverse-hero-bg.png")
+        center center / cover no-repeat;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* BADGE */
+
+.hero-badge {
+    display: inline-block;
+    padding: 4px 15px;
+    margin-bottom: 5px;
+
+    border: 1px solid #A64AFF;
+    border-radius: 25px;
+
+    background: rgba(10, 20, 75, 0.75);
+    color: #E2C5FF;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-badge span {
+    color: #FFD43B;
+}
+
+/* HEADING */
+
+.hero-content h2 {
+    color: #FFFFFF;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 5px 0 10px;
+    border: none !important;
+    padding: 0 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h2 span {
+    color: #B45AFF;
+}
+
+/* SUBTITLE */
+
+.hero-content > p {
+    color: #D9E9FF;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* SEARCH BAR */
+
+.hero-search-form {
+    width: min(100%, 635px);
+    height: 54px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 5px 7px 5px 17px;
+
+    background: rgba(17, 43, 91, 0.9);
+    border: 1px solid rgba(180, 200, 255, 0.35);
+    border-radius: 30px;
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border: 3px solid white;
+    border-radius: 50%;
+    position: relative;
+}
+
+.search-icon::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 3px;
+    background: white;
+    right: -7px;
+    bottom: -4px;
+    transform: rotate(48deg);
+    border-radius: 3px;
+}
+
+.hero-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+.hero-search-form input::placeholder {
+    color: #D1D9EA;
+}
+
+.hero-search-form button {
+    height: 45px;
+    padding: 0 25px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #B43FFF,
+        #853BFF
+    );
+
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.hero-search-form button:hover {
+    background: #A44BFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 240px;
+        padding: 20px 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 34px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        min-height: 230px;
+    }
+
+    .hero-content h2 {
+        font-size: 28px;
+    }
+
+    .hero-search-form {
+        gap: 7px;
+        padding-left: 12px;
+    }
+
+    .hero-search-form button {
+        padding: 0 15px;
+    }
+}
+/* HERO BACKGROUND ONLY */
+
+.hero-section {
+    width: 100%;
+    min-height: 250px;
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 20, 65, 0.15),
+            rgba(0, 20, 65, 0.15)
+        ),
+        url("./assets/hero-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* KEEP DISCOVER MOVIES LIGHT BLUE */
+#home {
+    background-color: #DDF2FF;
+}
+
+
+/* FINAL CINEMATIC HERO BACKGROUND */
+
+.hero-section {
+    background:
+        linear-gradient(
+            rgba(0, 15, 45, 0.12),
+            rgba(0, 15, 45, 0.12)
+        ),
+        url("./assets/image/hero-background.png")
+        center center / cover no-repeat !important;
+}
+
+/* DISCOVER MOVIES - KEEP LIGHT BLUE */
+
+#home {
+    background: #DDF2FF;
+}
+
+/* CHANGE VIOLET TO SKY BLUE */
+
+/* Favourite text */
+.hero-content h2 span {
+    color: #38BDF8 !important;
+    background: none !important;
+    -webkit-text-fill-color: #38BDF8 !important;
+}
+
+/* Welcome badge */
+.hero-badge {
+    border-color: #38BDF8 !important;
+    color: #38BDF8 !important;
+}
+
+/* Search button */
+.hero-search-form button {
+    background: #38BDF8 !important;
+    color: #ffffff !important;
+    border-color: #38BDF8 !important;
+}
+
+/* Search button hover */
+.hero-search-form button:hover {
+    background: #0EA5E9 !important;
+}
+
+/* MY WATCHLIST - COMPACT DESIGN */
+
+#watchlist {
+    padding: 20px 30px !important;
+}
+
+#watchlist h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+/* Watchlist card size */
+#watchlistItems > * {
+    width: 280px !important;
+    max-width: 100%;
+    margin: 10px 0;
+}
+
+/* Movie poster height */
+#watchlistItems img {
+    width: 100%;
+    height: 150px !important;
+    object-fit: cover;
+}
+
+/* Card spacing */
+#watchlistItems > * {
+    padding: 12px !important;
+}
+
+/* Text size */
+#watchlistItems h3 {
+    font-size: 17px;
+    margin: 5px 0 10px;
+}
+
+#watchlistItems p,
+#watchlistItems label {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+/* Dropdown size */
+#watchlistItems select {
+    padding: 8px;
+    font-size: 13px;
+}
+
+/* Notes section */
+#watchlistItems textarea {
+    min-height: 55px;
+    height: 55px;
+    padding: 8px;
+    font-size: 13px;
+    resize: vertical;
+}
+
+/* Rating stars */
+#watchlistItems button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* =================================
+   WATCHLIST - EXTRA COMPACT SIZE
+================================= */
+
+/* Overall watchlist section */
+#watchlist {
+    padding: 12px 20px !important;
+    margin-bottom: 15px !important;
+}
+
+#watchlist h2 {
+    font-size: 24px !important;
+    margin-bottom: 8px !important;
+}
+
+/* Tabs */
+#watchlist .watchlist-tabs {
+    gap: 10px !important;
+    margin: 10px 0 !important;
+}
+
+#watchlist .watchlist-tabs button {
+    padding: 8px 15px !important;
+    font-size: 13px !important;
+}
+
+/* Filter controls */
+#watchlist .watchlist-controls {
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+#watchlist .watchlist-controls select {
+    padding: 7px !important;
+    font-size: 12px !important;
+}
+
+/* Movie card */
+#watchlistItems > .watchlist-item {
+    flex: 0 0 250px !important;
+    width: 250px !important;
+    max-width: 250px !important;
+}
+
+/* Poster height */
+#watchlistItems .watchlist-item img {
+    height: 125px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+/* Movie title */
+#watchlistItems .watchlist-item h3 {
+    font-size: 15px !important;
+    padding: 5px 10px !important;
+}
+
+/* Year and other text */
+#watchlistItems .watchlist-item p {
+    font-size: 12px !important;
+    padding: 2px 10px !important;
+}
+
+/* Labels */
+#watchlistItems .watchlist-item label {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+    gap: 4px !important;
+}
+
+/* Dropdown */
+#watchlistItems .watchlist-item select {
+    width: 100% !important;
+    padding: 6px !important;
+    font-size: 12px !important;
+}
+
+/* Rating stars */
+#watchlistItems .watchlist-rating {
+    display: flex !important;
+    gap: 5px !important;
+    padding: 3px 10px !important;
+    margin: 0 !important;
+}
+
+#watchlistItems .watchlist-rating button {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 16px !important;
+    margin: 0 !important;
+}
+
+/* Personal notes */
+#watchlistItems .watchlist-item textarea {
+    width: calc(100% - 20px) !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    margin: 4px 10px !important;
+    padding: 6px !important;
+    font-size: 12px !important;
+}
+
+/* Remove button */
+#watchlistItems .watchlist-remove {
+    padding: 6px 12px !important;
+    margin: 4px 10px 8px !important;
+    font-size: 12px !important;
+}
+
+/* SEARCH RESULTS - 4 MOVIES IN ONE ROW */
+
+#searchResults {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Movie cards */
+#searchResults .movie-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    #searchResults {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    #searchResults {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SEARCH MOVIES - FOUR CARDS IN ONE ROW */
+
+#searchResults {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+    align-items: stretch;
+}
+
+/* Movie cards */
+#searchResults .movie-card,
+#searchResults .movie-item {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* If results have an inner row/grid */
+#searchResults .movie-row,
+#searchResults .movie-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #searchResults,
+    #searchResults .movie-row,
+    #searchResults .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    #searchResults,
+    #searchResults .movie-row,
+    #searchResults .movie-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* SEARCH RESULT CARDS - COMPACT SIZE */
+
+#searchResults {
+    grid-template-columns: repeat(4, minmax(0, 220px)) !important;
+    justify-content: start !important;
+    gap: 20px !important;
+}
+
+#searchResults .movie-card,
+#searchResults .movie-item {
+    width: 220px !important;
+    max-width: 220px !important;
+    min-width: 0 !important;
+}
+
+#searchResults img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* =================================
+   COMPACT MOVIE DETAILS POPUP
+================================= */
+
+#movieDialog {
+    position: fixed;
+    inset: 0;
+    width: min(900px, 94vw);
+    max-width: 900px;
+    max-height: 92vh;
+    margin: auto;
+    padding: 22px;
+    background: #0d2b47;
+    border: 1px solid #397fc0;
+    border-radius: 18px;
+    color: white;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#movieDialog #closeDialog {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    border: none;
+    cursor: pointer;
+}
+
+#movieDetails {
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+#movieDetails h2 {
+    margin: 0 35px 12px 0;
+    font-size: 25px;
+    color: #8ccfff;
+}
+
+#movieDetails .detail-backdrop {
+    height: 100px;
+    margin-bottom: 12px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+}
+
+#movieDetails .detail-backdrop:empty {
+    background-color: transparent;
+}
+
+#movieDetails .detail-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#movieDetails .detail-poster {
+    width: 150px;
+    max-width: 150px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+#movieDetails .detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#movieDetails p {
+    margin: 6px 0;
+    line-height: 1.5;
+    font-size: 16px;
+    color: #d5e9ff;
+}
+
+#movieDetails .detail-overview {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #34536b;
+    margin-bottom: 10px;
+}
+
+#movieDetails .detail-cast {
+    margin-top: 14px;
+}
+
+#movieDetails .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#movieDetails .detail-actions button,
+#movieDetails .detail-trailer {
+    background: #287ac6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#movieDetails .detail-actions button:hover,
+#movieDetails .detail-trailer:hover {
+    background: #145b9d;
+}
+
+#movieDetails .detail-actions button:disabled,
+#movieDetails .detail-trailer.unavailable {
+    opacity: 0.65;
+    cursor: default;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    #movieDialog {
+        padding: 15px;
+    }
+
+    #movieDetails .detail-layout {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #movieDetails .detail-poster {
+        width: 120px;
+        height: 180px;
+    }
+
+    #movieDetails .detail-backdrop {
+        height: 80px;
+    }
+
+    #movieDetails p {
+        font-size: 14px;
+    }
+}
+/* Clear Movie Backdrop */
+
+#movieDetails .detail-backdrop {
+    height: 160px;
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+#refreshRecommendations {
+    display: block;
+    position: relative;
+    margin-top: 15px;
+    clear: both;
+}
+
+
+/* =====================================
+   SEARCH MOVIE CARD ALIGNMENT FIX
+===================================== */
+
+#searchResults .movie-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 560px;
+    overflow: hidden;
+}
+
+#searchResults .movie-card img {
+    width: 100%;
+    height: 300px;
+    flex: 0 0 300px;
+    object-fit: cover;
+}
+
+#searchResults .movie-card h4 {
+    height: 60px;
+    min-height: 60px;
+}
+
+#searchResults .movie-card .watchlist-add-button {
+    margin-top: auto !important;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+/* GLASS NAVIGATION DESIGN */
+
+.header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 10px 18px;
+
+    background: rgba(25, 115, 220, 0.22);
+    border: 1px solid rgba(160, 215, 255, 0.55);
+
+    border-radius: 50px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 15px rgba(0, 160, 255, 0.15),
+        inset 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+.header nav .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 13px 18px;
+
+    color: #ffffff;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 35px;
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+
+/* =================================
+   NEON BLUE NAVIGATION
+================================= */
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header nav .nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 22px;
+
+    color: #EAFBFF;
+    background: #0B2342;
+
+    border: 1.5px solid #00CFFF;
+    border-radius: 12px;
+
+    text-decoration: none;
+    font-weight: 700;
+
+    box-shadow:
+        0 0 7px rgba(0, 207, 255, 0.25),
+        inset 0 0 8px rgba(0, 207, 255, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* COMPACT HEADER & NAVIGATION */
+
+.header {
+    padding: 10px 4%;
+    min-height: 75px;
+}
+
+/* CineVerse Logo */
+.header h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Navigation spacing */
+.header nav {
+    gap: 9px;
+    padding: 7px 12px;
+}
+
+/* Four navigation buttons */
+.header nav .nav-btn {
+    padding: 9px 15px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+
+/* PREMIUM CINEMATIC NAVIGATION */
+
+.header {
+    min-height: 72px;
+    padding: 8px 4%;
+}
+
+/* Logo */
+.header h1 {
+    font-size: 27px;
+    margin: 0;
+}
+
+/* Navigation capsule */
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+
+    background: rgba(4, 25, 55, 0.75);
+    border: 1px solid rgba(0, 207, 255, 0.45);
+    border-radius: 18px;
+
+    box-shadow: 0 0 18px rgba(0, 190, 255, 0.12);
+}
+
+/* Buttons */
+.header nav .nav-btn {
+    padding: 10px 16px;
+    min-width: 100px;
+
+    color: #EAFBFF;
+    background: rgba(12, 43, 76, 0.85);
+
+    border: 1px solid rgba(0, 207, 255, 0.45);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+
+/* COMPACT HEADER & NAVIGATION */
+
+.header {
+    padding: 10px 4%;
+    min-height: 75px;
+}
+
+/* CineVerse Logo */
+.header h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Navigation spacing */
+.header nav {
+    gap: 9px;
+    padding: 7px 12px;
+}
+
+/* Four navigation buttons */
+.header nav .nav-btn {
+    padding: 9px 15px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+
+/* COMPACT HEADER & NAVIGATION */
+
+.header {
+    padding: 10px 4%;
+    min-height: 75px;
+}
+
+/* CineVerse Logo */
+.header h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Navigation spacing */
+.header nav {
+    gap: 9px;
+    padding: 7px 12px;
+}
+
+/* Four navigation buttons */
+.header nav .nav-btn {
+    padding: 9px 15px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+
+/* PREMIUM CINEMATIC NAVIGATION */
+
+.header {
+    min-height: 72px;
+    padding: 8px 4%;
+}
+
+/* Logo */
+.header h1 {
+    font-size: 27px;
+    margin: 0;
+}
+
+/* Navigation capsule */
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+
+    background: rgba(4, 25, 55, 0.75);
+    border: 1px solid rgba(0, 207, 255, 0.45);
+    border-radius: 18px;
+
+    box-shadow: 0 0 18px rgba(0, 190, 255, 0.12);
+}
+
+/* Buttons */
+.header nav .nav-btn {
+    padding: 10px 16px;
+    min-width: 100px;
+
+    color: #EAFBFF;
+    background: rgba(12, 43, 76, 0.85);
+
+    border: 1px solid rgba(0, 207, 255, 0.45);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+/* Hover */
+.header nav .nav-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #087BC1,
+        #0750A0
+    );
+
+    border-color: #5CEBFF;
+
+    box-shadow:
+        0 0 8px #00CFFF,
+        0 0 18px rgba(0, 207, 255, 0.4);
+
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   CINEVERSE - NEON BLUE BUTTON EFFECT
+========================================== */
+
+button,
+.nav-btn,
+input[type="submit"],
+input[type="button"] {
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover Effect */
+button:hover,
+.nav-btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+
+    background: linear-gradient(
+        135deg,
+        #0878D1,
+        #00BFFF
+    );
+
+    border-color: #00D9FF;
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0 0 8px #00BFFF,
+        0 0 18px rgba(0, 191, 255, 0.65),
+        0 0 30px rgba(0, 191, 255, 0.35);
+
+    transform: translateY(-2px);
+}
+
+/* Click Effect */
+button:active,
+.nav-btn:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+
+    transform: scale(0.96);
+
+    box-shadow:
+        0 0 12px #00D9FF,
+        0 0 25px #008CFF;
+}
+
+/* Keyboard Focus Effect */
+button:focus-visible,
+.nav-btn:focus-visible {
+
+    outline: 2px solid #00D9FF;
+
+    outline-offset: 3px;
+
+    box-shadow: 0 0 15px #00BFFF;
+}
+
+/* Disabled Buttons */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =================================
+   ALL CINEVERSE BUTTONS
+================================= */
+
+button,
+.nav-btn {
+    background: #0B2947;
+    color: #EAF8FF;
+    border: 1px solid #087EAC;
+    transition: all 0.3s ease;
+}
+
+/* Hover - subtle cyan border */
+button:hover,
+.nav-btn:hover {
+    border-color: #00D9FF;
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.35);
+}
+
+/* Clicked / Selected effect */
+button:focus,
+.nav-btn:focus {
+    background: linear-gradient(
+        135deg,
+        #0878D1,
+        #00BFFF
+    );
+    color: white;
+    border-color: #00E5FF;
+    box-shadow:
+        0 0 10px #00BFFF,
+        0 0 20px rgba(0, 191, 255, 0.6);
+}
+
+/* Click animation */
+button:active,
+.nav-btn:active {
+    transform: scale(0.97);
+}
+
+/* MOVIE DETAILS BUTTON DESIGN */
+
+#movieDialog button:not(#closeDialog) {
+    background: #0B2947;
+    color: #EAF8FF;
+    border: 1px solid #087EAC;
+    border-radius: 11px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+#movieDialog button:not(#closeDialog):hover {
+    background: #087FCB;
+    border-color: #00D9FF;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.4);
+}
+
+/* Clicked / focused effect */
+#movieDialog button:not(#closeDialog):focus,
+#movieDialog button:not(#closeDialog):active {
+    background: linear-gradient(135deg, #0878D1, #00BFFF);
+    color: white;
+    border-color: #00E5FF;
+    box-shadow: 0 0 10px #00BFFF,
+                0 0 20px rgba(0, 191, 255, 0.6);
+}
+
+/* Disabled button */
+#movieDialog button:not(#closeDialog):disabled {
+    background: #0B2947;
+    color: #A8C9E1;
+    opacity: 0.75;
+    box-shadow: none;
+}
+
+/* FIX MOVIE DETAILS POPUP */
+
+/* Hide close button */
+#movieDialog #closeDialog {
+    display: none !important;
+}
+
+/* Prevent background scrolling */
+body:has(#movieDialog[open]) {
+    overflow: hidden;
+}
+
+/* Popup stays within screen */
+#movieDialog {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+/* Dark background overlay */
+#movieDialog::backdrop {
+    background: rgba(0, 15, 35, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+
+/* ==========================================
+   HERO SEARCH BUTTON - MATCH NAVIGATION
+========================================== */
+
+.hero-search-form button {
+    height: 45px;
+    min-width: 125px;
+    padding: 0 25px;
+
+    background: #0B2342 !important;
+    color: #EAFBFF !important;
+
+    border: 1.5px solid #00CFFF !important;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow:
+        0 0 7px rgba(0, 207, 255, 0.25),
+        inset 0 0 8px rgba(0, 207, 255, 0.08);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover - Blue Glow */
+
+.hero-search-form button:hover {
+    background: linear-gradient(
+        135deg,
+        #087BC1,
+        #0750A0
+    ) !important;
+
+    color: #FFFFFF !important;
+    border-color: #5CEBFF !important;
+
+    box-shadow:
+        0 0 8px #00CFFF,
+        0 0 18px rgba(0, 207, 255, 0.4);
+
+    transform: translateY(-2px);
+}
+
+/* Clicked / Focused - Bright Blue */
+
+.hero-search-form button:focus {
+    background: linear-gradient(
+        135deg,
+        #0878D1,
+        #00BFFF
+    ) !important;
+
+    color: #FFFFFF !important;
+    border-color: #00E5FF !important;
+
+    box-shadow:
+        0 0 10px #00BFFF,
+        0 0 20px rgba(0, 191, 255, 0.6);
+}
+
+/* Press Animation */
+
+.hero-search-form button:active {
+    transform: scale(0.97);
+}
+
+/* Soft Royal Ocean Blue Theme */
+
+body {
+    background: linear-gradient(
+        135deg,
+        #DCEEFF 0%,
+        #B8D9F2 50%,
+        #8FC3E8 100%
+    ) !important;
+
+    background-attachment: fixed !important;
+}
+#home {
+    background-color: #C2E5FF !important;
+}
+/* Keep movie cards unchanged */
+.movie-row {
+    background: transparent;
+}
+/* SEARCH SECTION SPACING */
+
+#search {
+    margin-top: 25px;
+    margin-bottom: 65px;
+}
+
+#search h2 {
+    margin-bottom: 20px;
+}
+/* Elegant Heading Style */
+section h2,
+section h3,
+.hero h1,
+.hero h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+/* Professional Two-Tone Section Headings */
+
+section h2,
+section h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: 0.3px;
+}
+section h2,
+section h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: 0.3px;
+}
+
+section h2 span,
+section h3 span {
+    color: #38A9E8;
+}
+/* White and Sky Blue Heading Combination */
+
+#search h2,
+#home h2,
+#home h3,
+#recommendations h2,
+#watchlist h2,
+#statistics h2 {
+    color: #FFFFFF;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+#search h2 span,
+#home h2 span,
+#home h3 span,
+#recommendations h2 span,
+#watchlist h2 span,
+#statistics h2 span {
+    color: #38A9E8;
+}
+
+
+/* =====================================
+   CINEVERSE - ALL SECTION HEADING COLORS
+===================================== */
+
+#home h2,
+#search h2,
+#trending h3,
+#top-rated h3,
+#now-playing h3,
+#upcoming h3,
+#recommendations h2,
+#watchlist h2,
+#statistics h2 {
+    color: #0F2D4D !important;
+}
+
+/* Sky Blue for heading spans */
+
+#home h2 span,
+#search h2 span,
+#trending h3 span,
+#top-rated h3 span,
+#now-playing h3 span,
+#upcoming h3 span,
+#recommendations h2 span,
+#watchlist h2 span,
+#statistics h2 span {
+    color: #38AEEA !important;
+}
+#home > p {
+    color: #12345A;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: Arial, sans-serif;
+    margin-top: 20px;
+    margin-left: 0;
+    text-align: center;
+   transform: translateX(-180px);
+}
+#searchForm button[type="submit"] {
+    background: #062B49;
+    color: #FFFFFF;
+    border: 1px solid #25BFFF;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow:
+        0 0 8px rgba(0, 191, 255, 0.5),
+        0 0 18px rgba(0, 191, 255, 0.25);
+    transition: all 0.3s ease;
+}
+
+#searchForm button[type="submit"]:hover {
+    background: #0A4168;
+    box-shadow:
+        0 0 12px #00BFFF,
+        0 0 25px rgba(0, 191, 255, 0.6);
+    transform: translateY(-2px);
+}
+#searchResults .movie-card {
+    width: 130px;
+    max-width: 130px;
+}
+
+#searchResults .movie-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+#searchResults img {
+    height: 250px !important;
+    object-fit: cover !important;
+}
+
+
+/* SEARCH RESULTS GRID */
+#searchResults {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    justify-content: start;
+    align-items: stretch;
+}
+
+/* MOVIE CARDS */
+#searchResults .movie-card {
+    width: 100%;
+    height: 420px !important;
+    min-height: 420px !important;
+}
+
+/* LOAD MORE - SEPARATE FULL ROW */
+#searchResults .load-more-btn {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    width: fit-content !important;
+    margin: 20px auto 30px !important;
+}
+
+/* LOAD MORE BUTTON - LEFT ALIGNMENT */
+
+.load-more-container {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center;
+    width: 100%;
+    margin: 25px 0 30px !important;
+    padding-left: 0 !important;
+}
+
+#loadMoreBtn {
+    margin: 0 !important;
+}
+
+
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .typing-quote {
+        font-size: 16px;
+        white-space: normal;
+        animation: none;
+        border-right: none;
+        width: 100%;
+    }
+}
+
+/* =================================
+   CINEVERSE - FULL POPPINS FONT
+================================= */
+
+body,
+body * {
+    font-family: 'Poppins', sans-serif !important;
+}
+/* REDUCE QUOTE AND SEARCH HEADING GAP */
+
+#search .typing-quote {
+    margin-bottom: 12px !important;
+}
+
+#search > h2 {
+    margin-top: 10px !important;
+    margin-bottom: 20px !important;
+}
+/* Reduce space before Search Movies */
+
+#search {
+    padding-top: 5px !important;
+    margin-top: 0 !important;
+}
+
+#search > h2 {
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+}
+/* FIX SEARCH FORM - DESKTOP ALIGNMENT */
+
+@media (min-width: 769px) {
+
+    #searchForm {
+        display: grid !important;
+
+        grid-template-columns:
+            auto minmax(150px, 1.2fr)
+            auto minmax(130px, 1fr)
+            auto minmax(100px, 0.7fr)
+            auto minmax(130px, 1fr)
+            auto minmax(130px, 1fr);
+
+        align-items: center;
+        gap: 14px 12px;
+    }
+
+    #searchForm input,
+    #searchForm select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #searchForm button {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+/* Load More Button */
+
+.load-more-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#loadMoreBtn {
+    padding: 13px 35px;
+    background: #082B50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#loadMoreBtn:hover {
+    background: #159DD5;
+    transform: translateY(-2px);
+}
+main {
+    padding-top: 0 !important;
+}
+
+#search {
+    margin-top: -20px !important;
+    padding-top: 0 !important;
+}
+
+#search h2 {
+    margin-top: 0 !important;
+}
