@@ -45,6 +45,7 @@ movieDialog.addEventListener("click", function(event) {
 });
 
 const watchlistItems = document.getElementById("watchlistItems");
+const watchedCount = document.getElementById("watchedCount");
 const planCount = document.getElementById("planCount");
 const watchingCount = document.getElementById("watchingCount");
 const averageRating = document.getElementById("averageRating");
@@ -62,6 +63,7 @@ let totalSearchPages = 1;
 
 let searchTimer = null;
 let searchRequestId = 0;
+let searchController = null;
 
 let watchlist = loadWatchlist();
 let activeWatchlistStatus = "plan";
@@ -91,7 +93,7 @@ function showError(message) {
 // 6. TMDB API FUNCTION
 // ========================================
 
-async function tmdb(path, params = {}) {
+async function tmdb(path, params = {}, options = {}) {
 
     const url = new URL(API_BASE + path);
 
@@ -104,7 +106,7 @@ async function tmdb(path, params = {}) {
         }
     });
 
-    const response = await fetch(url);
+   const response = await fetch(url, options);
 
     if (response.status === 401) {
         throw new Error("Invalid API key. Check your TMDB configuration.");
@@ -830,7 +832,15 @@ async function searchMovies(page = 1) {
 
     }
 
-    const requestId = ++searchRequestId;
+    if (searchController) {
+    searchController.abort();
+}
+
+searchController = new AbortController();
+
+const currentController = searchController;
+
+const requestId = ++searchRequestId;
 
     const params = {
         query: query,
@@ -868,7 +878,9 @@ async function searchMovies(page = 1) {
 
     try {
 
-        const data = await tmdb(endpoint, params);
+       const data = await tmdb(endpoint, params, {
+    signal: currentController.signal
+});
 
         if (requestId !== searchRequestId) {
             return;
@@ -924,6 +936,9 @@ async function searchMovies(page = 1) {
             currentSearchPage >= totalSearchPages;
 
     } catch (error) {
+        if (error.name === "AbortError") {
+    return;
+}
 
         if (requestId === searchRequestId) {
 
