@@ -73,11 +73,7 @@ let activeWatchlistStatus = "plan";
 // 4. CHECK API CONFIGURATION
 // ========================================
 
-if (!window.TMDB_CONFIG || !window.TMDB_CONFIG.API_KEY) {
-    showError("API key missing. Check config.local.js");
-} else {
-    initializeApp();
-}
+initializeApp();
 
 
 // ========================================
@@ -89,27 +85,24 @@ function showError(message) {
 }
 
 
-// ========================================
-// 6. TMDB API FUNCTION
-// ========================================
 
 async function tmdb(path, params = {}, options = {}) {
 
-    const url = new URL(API_BASE + path);
+    const url = new URL("/api/tmdb", window.location.origin);
 
-    url.searchParams.set("api_key", window.TMDB_CONFIG.API_KEY);
+    url.searchParams.set("path", path);
     url.searchParams.set("language", "en-US");
 
     Object.entries(params).forEach(([key, value]) => {
-        if (value !== null && value !== "") {
+        if (value !== null && value !== undefined && value !== "") {
             url.searchParams.set(key, value);
         }
     });
 
-   const response = await fetch(url, options);
+    const response = await fetch(url, options);
 
     if (response.status === 401) {
-        throw new Error("Invalid API key. Check your TMDB configuration.");
+        throw new Error("Invalid TMDB API key.");
     }
 
     if (response.status === 429) {
@@ -122,6 +115,7 @@ async function tmdb(path, params = {}, options = {}) {
 
     return response.json();
 }
+
 
 
 // ========================================
